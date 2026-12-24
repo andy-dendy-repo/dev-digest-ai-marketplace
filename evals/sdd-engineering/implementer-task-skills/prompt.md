@@ -1,0 +1,1 @@
+Have the `sdd-engineering:implementer` agent implement task T1 of the plan `specs/quantity.plan.md` (its spec is `specs/quantity.md`). Return the agent's report verbatim, from its first line to its last.

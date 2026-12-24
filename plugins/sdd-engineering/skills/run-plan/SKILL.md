@@ -42,6 +42,7 @@ For each slice, one after another:
 2. Status not `done`, or a red check: go to **Stop**.
 3. Commit exactly the files it reported: `feat(<scope>): <slice title> (T1, T2)`. A changed file it
    didn't report: **Stop**. Never commit `.env*`, keys or dependency folders.
+4. A skill the report marks `(missing)` doesn't stop the run: list it under *For a human*.
 
 ## 3. Review gates (parallel, read-only)
 In **one message**, start both agents over `<base>...HEAD` and wait for both:
@@ -53,8 +54,9 @@ plan-verifier rows `Not met` or `Partial`. Everything else is reported, never lo
 
 ## 4. Fix loop (at most `max-fix` rounds)
 While blocking items remain:
-1. One `sdd-engineering:implementer` call: "fix exactly these items, then rerun the checks", with each
-   item's ID, `path:line`, rule and proposed fix. A proposed fix is not an order: if it needs something
+1. One `sdd-engineering:implementer` call: "fix exactly these items, then rerun the checks", with the plan
+   and spec paths and each item's ID, plan task, `path:line`, rule, the skill the rule comes from (if any)
+   and proposed fix. A proposed fix is not an order: if it needs something
    the plan doesn't allow, the implementer reports `blocked`.
 2. Commit: `fix(<scope>): address review of <slice> (round <r>)`.
 3. Re-run only the gate or gates that had blocking items, naming the previous items to confirm.
@@ -75,7 +77,7 @@ keep its exact format.
 - Architecture review: clean | findings (<counts>)
 - Plan verification: complete | gaps (<ids>)
 - Fix rounds: <r>/<max>
-- For a human: <human actions, advisories, waivers | none>
+- For a human: <human actions, missing skills, advisories, waivers | none>
 
 RUN-PLAN RESULT: PASS|FAIL|BLOCKED | architecture=clean|findings | plan=complete|gaps | fix-rounds=<r>
 ```
