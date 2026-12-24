@@ -42,7 +42,7 @@ flowchart TD
 |---|---|---|---|
 | `spec-creator` | agent | what and why: one spec, blocking questions first, no guesses | opus |
 | `implementation-planner` | agent, read-only | how and in what order: tasks mapped to AC-IDs, tests and skills | opus |
-| `implementer` | agent | code and tests for the given tasks, runs the project's checks | sonnet |
+| `implementer` | agent | code and tests for the given tasks, runs the project's checks; loads only the skills the tasks name | sonnet |
 | `plan-verifier` | agent, read-only | is every task and AC done, and what proves it | sonnet |
 | `run-plan` | skill | orchestrates an approved plan to reviewed code | session model |
 | `workflow-retro` | skill | tokens, cache and time per agent of a finished run | session model |
@@ -84,6 +84,14 @@ RUN-PLAN RESULT: PASS | architecture=clean | plan=complete | fix-rounds=0
 
 `plan-verifier`, `spec-creator` and `implementation-planner` are kept in their lane by a `PreToolUse` hook
 (`hooks/guard.mjs`), because Claude Code ignores the `hooks` field of agents shipped in plugins.
+
+## Known limits
+- **Read-only agents can't run a build.** `npm run build` writes files, so the guard blocks it and
+  `plan-verifier` reports the item as *Not verifiable*. In *Done when*, name a check that writes nothing,
+  such as `npx tsc --noEmit -p tsconfig.json`.
+- **Unticked task boxes in the plan can come back as a gap.** `run-plan` then spends a fix round on ticking them.
+- **Unattended runs** (`claude -p`) need every check to match an `--allowedTools` rule. Compound commands and
+  `echo $?` don't match. Say in your CLAUDE.md that each check runs as one plain command.
 
 ## Evals
 Behaviour is covered by executable `claude plugin eval` cases in the marketplace repository
