@@ -10,18 +10,18 @@
   },
   "runs": 3,
   "successes": 3,
-  "totalCostUsd": 0.9153296,
+  "totalCostUsd": 0.8755618999999999,
   "unknownCost": 0,
-  "costPerSuccessUsd": 0.3051098666666667,
-  "minUsd": 0.29190659999999996,
-  "medianUsd": 0.30583279999999996,
-  "maxUsd": 0.3175902,
+  "costPerSuccessUsd": 0.29185396666666663,
+  "minUsd": 0.2683289,
+  "medianUsd": 0.29184429999999995,
+  "maxUsd": 0.3153887,
   "results": [
     {
       "run": 1,
       "success": true,
-      "costUsd": 0.30583279999999996,
-      "durationS": 73,
+      "costUsd": 0.29184429999999995,
+      "durationS": 63,
       "verdict": "RUN-PLAN RESULT: PASS | architecture=clean | plan=complete | fix-rounds=0",
       "reviews": {
         "architecture-review:architecture-reviewer": "clean",
@@ -49,10 +49,10 @@
       "models": {
         "claude-sonnet-5-5": {
           "input": 46,
-          "output": 9570,
-          "cacheRead": 432853,
-          "cacheWrite": 54161,
-          "costUsd": 0.30583279999999996
+          "output": 8872,
+          "cacheRead": 427113,
+          "cacheWrite": 52213,
+          "costUsd": 0.29184429999999995
         }
       },
       "agents": [
@@ -65,38 +65,9 @@
             "Agent": 3
           },
           "input": 16,
-          "cacheWrite": 20902,
-          "cacheRead": 221898,
-          "output": 1590
-        },
-        {
-          "agent": "sdd-engineering:implementer",
-          "turns": 8,
-          "toolCalls": 14,
-          "toolCounts": {
-            "Read": 4,
-            "Bash": 5,
-            "Skill": 1,
-            "Write": 2,
-            "Edit": 2
-          },
-          "input": 16,
-          "cacheWrite": 15658,
-          "cacheRead": 134463,
-          "output": 4553
-        },
-        {
-          "agent": "sdd-engineering:plan-verifier",
-          "turns": 3,
-          "toolCalls": 7,
-          "toolCounts": {
-            "Read": 5,
-            "Bash": 2
-          },
-          "input": 6,
-          "cacheWrite": 5209,
-          "cacheRead": 20793,
-          "output": 2179
+          "cacheWrite": 19859,
+          "cacheRead": 217496,
+          "output": 1577
         },
         {
           "agent": "architecture-review:architecture-reviewer",
@@ -108,9 +79,38 @@
             "Grep": 1
           },
           "input": 8,
-          "cacheWrite": 12392,
-          "cacheRead": 55699,
-          "output": 1248
+          "cacheWrite": 12428,
+          "cacheRead": 55839,
+          "output": 1331
+        },
+        {
+          "agent": "sdd-engineering:implementer",
+          "turns": 8,
+          "toolCalls": 12,
+          "toolCounts": {
+            "Read": 4,
+            "Skill": 1,
+            "Bash": 4,
+            "Write": 2,
+            "Edit": 1
+          },
+          "input": 16,
+          "cacheWrite": 14728,
+          "cacheRead": 132932,
+          "output": 3879
+        },
+        {
+          "agent": "sdd-engineering:plan-verifier",
+          "turns": 3,
+          "toolCalls": 7,
+          "toolCounts": {
+            "Read": 5,
+            "Bash": 2
+          },
+          "input": 6,
+          "cacheWrite": 5198,
+          "cacheRead": 20846,
+          "output": 2085
         }
       ],
       "claudeCode": "2.1.332"
@@ -118,7 +118,7 @@
     {
       "run": 2,
       "success": true,
-      "costUsd": 0.3175902,
+      "costUsd": 0.3153887,
       "durationS": 51,
       "verdict": "RUN-PLAN RESULT: PASS | architecture=clean | plan=complete | fix-rounds=0",
       "reviews": {
@@ -146,39 +146,39 @@
       ],
       "models": {
         "claude-sonnet-5-5": {
-          "input": 38,
-          "output": 8746,
-          "cacheRead": 327387,
-          "cacheWrite": 66400,
-          "costUsd": 0.3175902
+          "input": 40,
+          "output": 8275,
+          "cacheRead": 358237,
+          "cacheWrite": 66091,
+          "costUsd": 0.3153887
         }
       },
       "agents": [
         {
           "agent": "main",
-          "turns": 7,
+          "turns": 8,
           "toolCalls": 7,
           "toolCounts": {
             "Bash": 4,
             "Agent": 3
           },
-          "input": 14,
-          "cacheWrite": 20877,
-          "cacheRead": 192150,
-          "output": 1891
+          "input": 16,
+          "cacheWrite": 21005,
+          "cacheRead": 222649,
+          "output": 1917
         },
         {
-          "agent": "sdd-engineering:plan-verifier",
-          "turns": 3,
-          "toolCalls": 7,
+          "agent": "architecture-review:architecture-reviewer",
+          "turns": 4,
+          "toolCalls": 3,
           "toolCounts": {
-            "Read": 5,
-            "Bash": 2
+            "Bash": 2,
+            "Grep": 1
           },
-          "input": 6,
-          "cacheWrite": 6948,
-          "cacheRead": 19498,
-          "output": 2254
+          "input": 8,
+          "cacheWrite": 17827,
+          "cacheRead": 50203,
+          "output": 1075
         },
         {
           "agent": "sdd-engineering:implementer",
@@ -191,23 +191,22 @@
             "Write": 2
           },
           "input": 10,
-          "cacheWrite": 20535,
-          "cacheRead": 65843,
-          "output": 3289
+          "cacheWrite": 20442,
+          "cacheRead": 65949,
+          "output": 3089
         },
         {
-          "agent": "architecture-review:architecture-reviewer",
-          "turns": 4,
-          "toolCalls": 4,
+          "agent": "sdd-engineering:plan-verifier",
+          "turns": 3,
+          "toolCalls": 7,
           "toolCounts": {
-            "Bash": 2,
-            "Read": 1,
-            "Grep": 1
+            "Read": 5,
+            "Bash": 2
           },
-          "input": 8,
-          "cacheWrite": 18040,
-          "cacheRead": 49896,
-          "output": 1312
+          "input": 6,
+          "cacheWrite": 6817,
+          "cacheRead": 19436,
+          "output": 2194
         }
       ],
       "claudeCode": "2.1.332"
@@ -215,8 +214,8 @@
     {
       "run": 3,
       "success": true,
-      "costUsd": 0.29190659999999996,
-      "durationS": 60,
+      "costUsd": 0.2683289,
+      "durationS": 54,
       "verdict": "RUN-PLAN RESULT: PASS | architecture=clean | plan=complete | fix-rounds=0",
       "reviews": {
         "architecture-review:architecture-reviewer": "clean",
@@ -243,71 +242,67 @@
       ],
       "models": {
         "claude-sonnet-5-5": {
-          "input": 44,
-          "output": 8694,
-          "cacheRead": 402091,
-          "cacheWrite": 53338,
-          "costUsd": 0.29190659999999996
+          "input": 36,
+          "output": 7882,
+          "cacheRead": 322624,
+          "cacheWrite": 50826,
+          "costUsd": 0.2683289
         }
       },
       "agents": [
         {
           "agent": "main",
-          "turns": 8,
-          "toolCalls": 7,
+          "turns": 7,
+          "toolCalls": 6,
           "toolCounts": {
-            "Bash": 4,
+            "Bash": 3,
             "Agent": 3
           },
-          "input": 16,
-          "cacheWrite": 20883,
-          "cacheRead": 221999,
-          "output": 1722
-        },
-        {
-          "agent": "sdd-engineering:plan-verifier",
-          "turns": 4,
-          "toolCalls": 8,
-          "toolCounts": {
-            "Read": 5,
-            "Bash": 2,
-            "Grep": 1
-          },
-          "input": 8,
-          "cacheWrite": 5538,
-          "cacheRead": 31558,
-          "output": 2293
-        },
-        {
-          "agent": "architecture-review:architecture-reviewer",
-          "turns": 4,
-          "toolCalls": 4,
-          "toolCounts": {
-            "Bash": 2,
-            "Read": 1,
-            "Grep": 1
-          },
-          "input": 8,
-          "cacheWrite": 12693,
-          "cacheRead": 55868,
-          "output": 1260
+          "input": 14,
+          "cacheWrite": 20073,
+          "cacheRead": 190631,
+          "output": 1616
         },
         {
           "agent": "sdd-engineering:implementer",
-          "turns": 6,
-          "toolCalls": 12,
+          "turns": 5,
+          "toolCalls": 10,
+          "toolCounts": {
+            "Read": 4,
+            "Bash": 3,
+            "Skill": 1,
+            "Write": 2
+          },
+          "input": 10,
+          "cacheWrite": 13687,
+          "cacheRead": 72438,
+          "output": 3013
+        },
+        {
+          "agent": "architecture-review:architecture-reviewer",
+          "turns": 3,
+          "toolCalls": 3,
+          "toolCounts": {
+            "Bash": 2,
+            "Grep": 1
+          },
+          "input": 6,
+          "cacheWrite": 11902,
+          "cacheRead": 38792,
+          "output": 1135
+        },
+        {
+          "agent": "sdd-engineering:plan-verifier",
+          "turns": 3,
+          "toolCalls": 7,
           "toolCounts": {
             "Read": 5,
-            "Glob": 1,
-            "Skill": 1,
-            "Write": 2,
-            "Bash": 2,
-            "Edit": 1
+            "Bash": 2
           },
-          "input": 12,
-          "cacheWrite": 14224,
-          "cacheRead": 92666,
-          "output": 3419
+          "input": 6,
+          "cacheWrite": 5164,
+          "cacheRead": 20763,
+          "output": 2118
         }
       ],
       "claudeCode": "2.1.332"

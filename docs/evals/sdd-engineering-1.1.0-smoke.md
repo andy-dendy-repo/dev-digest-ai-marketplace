@@ -1,6 +1,6 @@
 # Smoke evals: sdd-engineering 1.1.0
 
-Result: **green** · 2026-12-24 · Claude Code 2.1.332 · $0.18 · 35 s
+Result: **green** · 2026-12-24 · Claude Code 2.1.332 · $0.19 · 37 s
 
 | Case | Score | Runs | Failed checks |
 |---|---|---|---|
