@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "architecture-review",
+  "version": "1.0.0",
+  "displayName": "Architecture Review",
+  "description": "Read-only architecture reviewer: checks a change against the project's own layer, dependency and import rules, with file:line evidence.",
+  "author": {
+    "name": "andy-dendy-repo"
+  },
+  "homepage": "https://github.com/andy-dendy-repo/dev-digest-ai-marketplace/tree/main/plugins/architecture-review",
+  "repository": "https://github.com/andy-dendy-repo/dev-digest-ai-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "architecture",
+    "code-review",
+    "dependencies",
+    "layers",
+    "read-only",
+    "agent"
+  ],
+  "dependencies": [
+    {
+      "name": "engineering-practices",
+      "version": "^1.0.0"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "dev-digest-ai-marketplace",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "test": "node --test \"scripts/*.test.mjs\"",
+    "index": "node scripts/build-index.mjs",
+    "dev": "npm --prefix site run dev",
+    "evals:smoke": "npm run evals -- --tag smoke --runs 1",
+    "bench": "node scripts/bench.mjs",
+    "evals": "claude plugin eval . --ablation none --scaffold --trust-plugin --no-publish -j 3 --allow-tools Agent Write Edit \"Bash(git *)\" \"Bash(npm test*)\" \"Bash(ls *)\" \"Bash(cat *)\" \"Bash(node --test*)\""
+  }
+}

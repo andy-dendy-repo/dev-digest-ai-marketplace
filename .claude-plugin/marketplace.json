@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "dev-digest-ai-marketplace",
+  "description": "Claude Code plugins for spec-driven development, architecture review, research and TypeScript engineering practices.",
+  "owner": {
+    "name": "andy-dendy-repo"
+  },
+  "plugins": [
+    {
+      "name": "engineering-practices",
+      "source": "./plugins/engineering-practices",
+      "description": "Engineering skills for TypeScript stacks: architecture, React, Fastify, Drizzle, PostgreSQL, Zod, testing, security.",
+      "category": "development"
+    },
+    {
+      "name": "research-tools",
+      "source": "./plugins/research-tools",
+      "description": "Read-only researcher agent for repository and external questions.",
+      "category": "research"
+    },
+    {
+      "name": "architecture-review",
+      "source": "./plugins/architecture-review",
+      "description": "Read-only architecture reviewer agent. Depends on engineering-practices.",
+      "category": "review"
+    },
+    {
+      "name": "sdd-engineering",
+      "source": "./plugins/sdd-engineering",
+      "description": "Spec-driven development: spec, plan, implement, verify, retro. Depends on the other three plugins.",
+      "category": "workflow"
+    }
+  ]
+}

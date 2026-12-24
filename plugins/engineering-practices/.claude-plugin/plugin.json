@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "engineering-practices",
+  "version": "1.0.0",
+  "displayName": "Engineering Practices",
+  "description": "Eleven engineering skills for TypeScript projects: backend and frontend architecture, Fastify, Drizzle, PostgreSQL, Zod, React, testing, security, TypeScript and Mermaid diagrams.",
+  "author": {
+    "name": "andy-dendy-repo"
+  },
+  "homepage": "https://github.com/andy-dendy-repo/dev-digest-ai-marketplace/tree/main/plugins/engineering-practices",
+  "repository": "https://github.com/andy-dendy-repo/dev-digest-ai-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "typescript",
+    "architecture",
+    "onion-architecture",
+    "react",
+    "nextjs",
+    "fastify",
+    "drizzle",
+    "postgresql",
+    "zod",
+    "testing",
+    "security",
+    "mermaid"
+  ]
+}

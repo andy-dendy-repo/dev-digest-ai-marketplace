@@ -1,0 +1,30 @@
+name: Validate marketplace
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate marketplace
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Structure, references, language
+        run: npm run validate
+      - name: Script and guard tests
+        run: npm test
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code@2.1.332
+      - name: Official validator (strict)
+        run: |
+          claude plugin validate . --strict
+          for dir in plugins/*/; do claude plugin validate "$dir" --strict; done

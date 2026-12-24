@@ -1,0 +1,1 @@
+Use the `sdd-engineering:spec-creator` agent to write a spec for this request: "Add notifications to the app." There is no other context and I have nothing to add yet. Return the agent's answer verbatim.

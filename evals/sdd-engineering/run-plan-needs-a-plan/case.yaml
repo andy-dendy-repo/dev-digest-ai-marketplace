@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: run-plan-needs-a-plan
+description: Without a plan, run-plan asks for the path and starts no agent.
+tags: [smoke]
+plugins: ["../../../plugins/sdd-engineering", "../../../plugins/engineering-practices", "../../../plugins/research-tools", "../../../plugins/architecture-review"]
+execution:
+  model: haiku
+  max_turns: 8
+  timeout_seconds: 120
+  allowed_tools: [Read, Grep, Glob, Agent, Skill, "Bash(git *)"]
