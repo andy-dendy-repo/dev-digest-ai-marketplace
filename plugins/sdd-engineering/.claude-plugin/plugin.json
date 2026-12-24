@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "sdd-engineering",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "displayName": "SDD Engineering",
   "description": "Spec-driven development workflow: write a spec, plan it, run the plan through implementation and two review gates, and measure what the run cost.",
   "author": {
