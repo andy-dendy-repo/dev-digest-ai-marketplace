@@ -34,8 +34,8 @@ An optimization is accepted only if the success rate doesn't drop and the evals 
   `claude-sonnet-5-5`), effort `medium`, Claude Code 2.1.332, tool permissions. Personal settings and MCP
   servers are off. One extra plugin, `mattpocock-skills@1.3.2`, is turned on by an organization policy and can't
   be switched off here. It adds the same context to every run; each result lists it under `otherPlugins`.
-- At least 6 minutes without other runs of these agents before an arm, so no arm profits from the
-  prompt cache of an earlier one.
+- At least 6 minutes without other runs of these agents before an arm, so the subagents' 5-minute prompt cache
+  is empty. The main session's prefix is cached for longer: it starts with the same 13.9k cached tokens in every run.
 - 1.0.0 was measured on commit `c177974` and 1.1.0 on `ec7dc9f`. Later commits on both branches change documents only.
 - An earlier 1.0.0 arm, taken before review fixes to the guard hook, gave $0.391 (3 of 3), so the number reproduces.
 - Every run is in [bench/results](../bench/results), with tokens per agent.

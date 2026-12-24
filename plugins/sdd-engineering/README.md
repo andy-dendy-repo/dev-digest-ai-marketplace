@@ -90,8 +90,9 @@ RUN-PLAN RESULT: PASS | architecture=clean | plan=complete | fix-rounds=0
   `plan-verifier` reports the item as *Not verifiable*. In *Done when*, name a check that writes nothing,
   such as `npx tsc --noEmit -p tsconfig.json`.
 - **Unticked task boxes in the plan can come back as a gap.** `run-plan` then spends a fix round on ticking them.
-- **Unattended runs** (`claude -p`) need every check to match an `--allowedTools` rule. Compound commands and
-  `echo $?` don't match. Say in your CLAUDE.md that each check runs as one plain command.
+- **Unattended runs** (`claude -p`) need `Skill` in `--allowedTools`: without it, a skill that requests tools of
+  its own, such as `drizzle-orm-patterns`, is denied and reported as missing. Every check has to match a
+  rule too, and compound commands or `echo $?` don't: say in your CLAUDE.md that each check runs as one plain command.
 
 ## Evals
 Behaviour is covered by executable `claude plugin eval` cases in the marketplace repository

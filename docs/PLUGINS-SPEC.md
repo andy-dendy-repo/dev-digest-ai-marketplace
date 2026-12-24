@@ -32,7 +32,7 @@ One plugin per reason to install it. A plugin is a dependency when something els
 | 3, 6 | `scripts/validate.mjs` |
 | 4 | `scripts/guard.test.mjs`, eval `verifier-finds-gap` |
 | 5 | eval `run-plan-needs-a-plan` |
-| 7 | eval `implementer-task-skills`: red on 1.0.0, green on 1.1.0 ([reports](evals/)) |
+| 7 | evals `implementer-task-skills` and `implementer-fix-round-skills`: red on 1.0.0, green on 1.1.0 ([reports](evals/)) |
 
 ## Decisions
 - **Guard as a plugin hook.** Claude Code ignores `hooks` in the frontmatter of plugin agents. The guard is a

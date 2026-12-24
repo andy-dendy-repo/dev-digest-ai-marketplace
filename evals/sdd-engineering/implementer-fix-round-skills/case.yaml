@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: implementer-fix-round-skills
+description: In a fix round the implementer loads the skill of the task an item belongs to. Fails on 1.0.0.
+tags: [implementer]
+plugins: ["../../../plugins/sdd-engineering", "../../../plugins/engineering-practices", "../../../plugins/research-tools", "../../../plugins/architecture-review"]
+context:
+  scaffold_script: scaffold.sh
+execution:
+  model: haiku
+  max_turns: 30
+  timeout_seconds: 420
+  allowed_tools: [Read, Grep, Glob, Agent, Skill, Write, Edit, "Bash(git *)", "Bash(npm test*)", "Bash(ls *)", "Bash(cat *)", "Bash(node --test*)"]
