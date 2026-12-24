@@ -29,7 +29,7 @@ claude --plugin-dir plugins           # try the working tree in a session
 2. New behaviour gets an eval that fails on the previous version.
 3. `node scripts/release.mjs prepare <plugin> <X.Y.Z>`.
 4. `npm run evals:smoke` and the evals of what you changed. They use your account and are not run in CI,
-   which has no Claude credentials; commit the summary to `docs/evals/`.
+   which has no Claude credentials; commit the summary that `scripts/eval-report.mjs` prints to `docs/evals/`.
 5. Open a pull request. *Validate marketplace* and *Catalog site build* are separate checks.
 6. After the merge: [release it](docs/RELEASES.md).
 
