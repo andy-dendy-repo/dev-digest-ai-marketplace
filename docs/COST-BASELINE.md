@@ -6,6 +6,10 @@ runs that passed the quality gate.
 | Version | Successful | Cost per successful workflow | min / median / max |
 |---|---|---|---|
 | 1.0.0 (baseline) | 3 of 3 | **$0.394** | $0.388 / $0.391 / $0.405 |
+| 1.1.0 (one optimization) | 3 of 3 | **$0.305** | $0.292 / $0.306 / $0.318 |
+
+**1.1.0 costs 23% less per successful workflow, and every run still passes the quality gate.** The dearest 1.1.0
+run is cheaper than the cheapest 1.0.0 run.
 
 Costs are Claude Code's list-price estimate (`total_cost_usd`), not an invoice.
 
@@ -32,8 +36,8 @@ An optimization is accepted only if the success rate doesn't drop and the evals 
   be switched off here. It adds the same context to every run; each result lists it under `otherPlugins`.
 - At least 6 minutes without other runs of these agents before an arm, so no arm profits from the
   prompt cache of an earlier one.
-- The arm was measured on the final 1.0.0 code. An earlier arm, taken before review fixes to the guard hook, gave
-  $0.391 (3 of 3), so the number reproduces.
+- 1.0.0 was measured on commit `c177974` and 1.1.0 on `ec7dc9f`. Later commits on both branches change documents only.
+- An earlier 1.0.0 arm, taken before review fixes to the guard hook, gave $0.391 (3 of 3), so the number reproduces.
 - Every run is in [bench/results](../bench/results), with tokens per agent.
 
 ## Where the money goes in 1.0.0
@@ -49,6 +53,32 @@ Mean of the three runs, tokens:
 The implementer writes more to the cache than the other three together. Its first request is already about
 45k tokens, before it has read a file, because its definition preloads nine skills. This task needs one: Zod.
 
-## Next: one optimization
-Hypothesis for 1.1.0: if the implementer loads only the skills its task names, the cost per successful
-workflow drops and the quality gate still holds. Nothing else changes in that release.
+## The optimization in 1.1.0
+`implementer` no longer preloads skills. Before its first edit it loads the skills its tasks name, through the
+`Skill` tool, and lists them in its report. Nothing else changed; the three dependencies stayed at 1.0.0.
+
+| Implementer, mean of three runs | 1.0.0 | 1.1.0 |
+|---|---|---|
+| Size of the first request | 45.6k | 13.1k |
+| Cache write | 49.9k | 16.8k |
+| Cache read | 280k | 98k |
+| Output | 3.3k | 3.8k |
+
+The other agents stayed about the same, so the saving comes from the implementer.
+
+**Quality:**
+- The benchmark gate passed in all three runs, with no fix rounds. All three reports say
+  `Skills loaded: engineering-practices:zod`.
+- The new eval `implementer-task-skills` is [red on 1.0.0](evals/implementer-task-skills-on-1.0.0.md) (0 of 3 runs)
+  and [green on 1.1.0](evals/implementer-task-skills-on-1.1.0.md) (3 of 3 runs).
+- The [smoke evals](evals/sdd-engineering-1.1.0-smoke.md) stay green.
+
+**Decision:** accepted.
+
+## What this doesn't show
+- Three runs per arm on one small task. Read the 23% as "clearly cheaper here", not as a precise rate.
+- The task needs one skill. A task that names several loads several, and saves less.
+- Parallel runs partly share the prompt cache, and by chance not equally: one of the three implementers in 1.0.0
+  and two in 1.1.0 read about 6k tokens that another run had written. The 1.1.0 run without that help is the
+  dearest one, $0.318, still 18% below the cheapest 1.0.0 run.
+- If a plan names too few skills, the implementer now works without them. Before, it had all nine.
