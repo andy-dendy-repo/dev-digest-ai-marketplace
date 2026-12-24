@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "dev-digest-ai-marketplace-stable",
+  "description": "Stable channel. Claude Code plugins for spec-driven development, architecture review, research and TypeScript engineering practices.",
+  "owner": {
+    "name": "andy-dendy-repo"
+  },
+  "plugins": [
+    {
+      "name": "engineering-practices",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/andy-dendy-repo/dev-digest-ai-marketplace.git",
+        "path": "plugins/engineering-practices",
+        "ref": "engineering-practices--v1.0.0",
+        "sha": "eec0ffe6fb8927166312306763cde7cdc6e02f56"
+      },
+      "description": "Engineering skills for TypeScript stacks: architecture, React, Fastify, Drizzle, PostgreSQL, Zod, testing, security.",
+      "category": "development"
+    },
+    {
+      "name": "research-tools",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/andy-dendy-repo/dev-digest-ai-marketplace.git",
+        "path": "plugins/research-tools",
+        "ref": "research-tools--v1.0.0",
+        "sha": "eec0ffe6fb8927166312306763cde7cdc6e02f56"
+      },
+      "description": "Read-only researcher agent for repository and external questions.",
+      "category": "research"
+    },
+    {
+      "name": "architecture-review",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/andy-dendy-repo/dev-digest-ai-marketplace.git",
+        "path": "plugins/architecture-review",
+        "ref": "architecture-review--v1.0.0",
+        "sha": "eec0ffe6fb8927166312306763cde7cdc6e02f56"
+      },
+      "description": "Read-only architecture reviewer agent. Depends on engineering-practices.",
+      "category": "review"
+    },
+    {
+      "name": "sdd-engineering",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/andy-dendy-repo/dev-digest-ai-marketplace.git",
+        "path": "plugins/sdd-engineering",
+        "ref": "sdd-engineering--v1.0.0",
+        "sha": "eec0ffe6fb8927166312306763cde7cdc6e02f56"
+      },
+      "description": "Spec-driven development: spec, plan, implement, verify, retro. Depends on the other three plugins.",
+      "category": "workflow"
+    }
+  ]
+}
