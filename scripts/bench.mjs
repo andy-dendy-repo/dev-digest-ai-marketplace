@@ -51,6 +51,15 @@ sh("npm", ["ci", "--no-audit", "--no-fund", "--silent"], template);
 const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(CLAUDE|AI_AGENT|OTEL_)/.test(k)));
 env.DISABLE_AUTOUPDATER = "1";
 
+const parseLine = (l) => {
+  try {
+    return [JSON.parse(l)];
+  } catch {
+    return []; // an empty or cut-off line must not lose the cost of the whole run
+  }
+};
+const mask = (e) => String(e?.message ?? e).split("\n")[0].replaceAll(work, "<work>").replaceAll(ROOT, "<repo>").replaceAll(homedir(), "~");
+
 async function run(n) {
   const cwd = join(work, `run-${n}`);
   cpSync(template, cwd, { recursive: true });
@@ -81,13 +90,20 @@ async function run(n) {
       mkdirSync(raw, { recursive: true });
       writeFileSync(join(raw, `${n}.jsonl`), out);
       writeFileSync(join(raw, `${n}.err`), err);
-      done(out.split("\n").filter(Boolean).map((l) => JSON.parse(l)));
+      done(out.split("\n").flatMap(parseLine));
     });
   });
   const init = lines.find((l) => l.type === "system" && l.subtype === "init");
   const result = lines.filter((l) => l.type === "result").at(-1) ?? {};
   const text = result.result ?? "";
   const verdict = text.match(/RUN-PLAN RESULT:.*/)?.[0]?.replace(/[*`]/g, "").trim() ?? null;
+
+  // The last verdict of each reviewer, from its own report and not from the orchestrator's summary.
+  const reviews = {};
+  for (const l of lines) {
+    const own = l.type === "assistant" && l.subagent_type && JSON.stringify(l.message?.content ?? "").match(/Verdict: \**(\w+)/);
+    if (own) reviews[l.subagent_type] = own[1];
+  }
 
   // Quality gate, decided by this script and never by the agents alone.
   const changed = [...new Set([...git("diff", "--name-only", base).split("\n"), ...git("ls-files", "--others", "--exclude-standard").split("\n")].filter(Boolean))].sort();
@@ -107,38 +123,47 @@ async function run(n) {
   const gate = {
     ownTests, typecheck, hiddenTests,
     onlyPlannedFiles: changed.includes("src/import/import-order.ts") && unplanned.length === 0,
-    gatesClean: /RESULT: PASS\b.*architecture=clean.*plan=complete/.test(verdict ?? ""),
+    gatesClean: reviews["architecture-review:architecture-reviewer"] === "clean" && reviews["sdd-engineering:plan-verifier"] === "complete",
+    workflowPass: /RESULT: PASS\b/.test(verdict ?? ""),
   };
 
   // Tokens per agent, from the transcripts.
   const projectDir = join(homedir(), ".claude/projects", cwd.replace(/[^A-Za-z0-9]/g, "-"));
   let agents = [];
-  if (existsSync(projectDir)) {
+  let agentsError;
+  if (init && existsSync(projectDir)) try {
     const retro = JSON.parse(sh("node", [join(ROOT, "plugins/sdd-engineering/skills/workflow-retro/scripts/retro.mjs"), "--session", init.session_id, "--deep", "--json", "--project-dir", projectDir], cwd));
     agents = retro.rows.map(({ agentType, turns, toolCalls, toolCounts, input, cacheWrite, cacheRead, output }) => ({ agent: agentType, turns, toolCalls, toolCounts, input, cacheWrite, cacheRead, output }));
+  } catch (e) {
+    agentsError = mask(e); // the run is paid for: keep its cost and gate
   }
   return {
     run: n, success: Object.values(gate).every(Boolean), costUsd: result.total_cost_usd ?? null, durationS: Math.round((Date.now() - started) / 1000),
-    verdict, gate, unplanned, endedBy: result.subtype ?? "no result",
+    verdict, reviews, gate, unplanned, endedBy: result.subtype ?? "no result",
     activePlugins: (init?.plugins ?? []).filter((p) => PLUGINS.includes(p.name)).map((p) => `${p.name}@${p.version}`),
+    // Plugins this script did not ask for, for example ones an organization's policy turns on. They cost
+    // context, so arms are comparable only when this list is the same.
+    otherPlugins: (init?.plugins ?? []).filter((p) => !PLUGINS.includes(p.name) && p.path !== "builtin").map((p) => `${p.name}@${p.version}`),
     models: Object.fromEntries(Object.entries(result.modelUsage ?? {}).map(([m, u]) => [m, { input: u.inputTokens, output: u.outputTokens, cacheRead: u.cacheReadInputTokens, cacheWrite: u.cacheCreationInputTokens, costUsd: u.costUSD }])),
-    agents, claudeCode: init?.claude_code_version,
+    agents, ...(agentsError && { agentsError }), claudeCode: init?.claude_code_version,
   };
 }
 
 console.log(`arm ${arm}: ${runs} run(s), sdd-engineering ${versions["sdd-engineering"]}, model ${model}, cap $${maxUsd} per run\nwork dir ${work}`);
 const settled = await Promise.allSettled(Array.from({ length: runs }, (_, i) => run(i + 1)));
-const results = settled.map((s, i) => (s.status === "fulfilled" ? s.value : { run: i + 1, success: false, costUsd: null, error: String(s.reason?.message ?? s.reason).split("\n")[0].replaceAll(work, "<work>") }));
+const results = settled.map((s, i) => (s.status === "fulfilled" ? s.value : { run: i + 1, success: false, costUsd: null, error: mask(s.reason) }));
 const costs = results.map((r) => r.costUsd ?? 0);
 const sorted = [...costs].sort((a, b) => a - b);
 const successes = results.filter((r) => r.success).length;
 const total = costs.reduce((a, b) => a + b, 0);
+const unknownCost = results.filter((r) => r.costUsd == null).length; // then the total is only a lower bound
 const summary = {
-  arm, date: new Date().toISOString().slice(0, 10), model, versions, runs: results.length, successes, totalCostUsd: total,
-  costPerSuccessUsd: successes ? total / successes : null,
+  arm, date: new Date().toISOString().slice(0, 10), model, versions, runs: results.length, successes, totalCostUsd: total, unknownCost,
+  costPerSuccessUsd: successes && !unknownCost ? total / successes : null,
   minUsd: sorted[0], medianUsd: sorted[Math.floor((sorted.length - 1) / 2)], maxUsd: sorted.at(-1), results,
 };
 mkdirSync(join(ROOT, "bench/results"), { recursive: true });
 writeFileSync(join(ROOT, "bench/results", `${arm}.json`), JSON.stringify(summary, null, 2) + "\n");
 for (const r of results) console.log(`run ${r.run}: ${r.success ? "ok  " : "FAIL"} $${r.costUsd?.toFixed(3)} ${r.durationS}s ${r.verdict ?? r.error ?? r.endedBy} ${JSON.stringify(r.gate ?? {})}`);
+if (unknownCost) console.log(`${unknownCost} run(s) without a reported cost: the arm is not usable`);
 console.log(`total $${total.toFixed(3)} / ${successes} successful = ${successes ? `$${(total / successes).toFixed(3)}` : "n/a"} per successful workflow`);

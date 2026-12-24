@@ -42,7 +42,6 @@ text; the caller saves it as `<spec>.plan.md` after the user approves it.
 | `engineering-practices:postgresql-table-design` | PostgreSQL tables, indexes, constraints |
 | `engineering-practices:zod` | Zod schemas and parsing at boundaries |
 | `engineering-practices:typescript-expert` | non-trivial types, compiler configuration |
-| `engineering-practices:security` | auth, untrusted input, secrets |
 
 A stack outside this table: write `none` and rely on the project's own rules.
 

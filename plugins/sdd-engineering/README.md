@@ -55,7 +55,8 @@ flowchart TD
 # 1. Spec: answer its questions, review the file, set "Status: approved" yourself
 > Use sdd-engineering:spec-creator to write a spec: export invoices as CSV
 
-# 2. Plan: save the answer as specs/<date>-invoice-csv.plan.md once you approve it
+# 2. Plan: save the answer as specs/<date>-invoice-csv.plan.md; once you approve it, set
+#    "Plan status: approved" in it: run-plan stops on a draft
 > Use sdd-engineering:implementation-planner to plan specs/2026-01-15-invoice-csv.md
 
 # 3. Build and review, on a feature branch

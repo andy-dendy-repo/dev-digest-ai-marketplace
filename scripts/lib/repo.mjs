@@ -12,6 +12,11 @@ export const readJson = (path) => JSON.parse(readFileSync(path, "utf8"));
 export const manifestOf = (plugin, root = ROOT) => readJson(join(root, "plugins", plugin, ".claude-plugin/plugin.json"));
 export const marketplace = (root = ROOT) => readJson(join(root, ".claude-plugin/marketplace.json"));
 export const git = (...args) => execFileSync("git", args, { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
+/** Commit of a tag on origin, or null. Reads the remote, because a local tag may never have been pushed. */
+export const remoteTag = (tag) => {
+  const lines = git("ls-remote", "origin", `refs/tags/${tag}`, `refs/tags/${tag}^{}`).split("\n").filter(Boolean);
+  return (lines.find((l) => l.endsWith("^{}")) ?? lines[0])?.split("\t")[0] ?? null;
+};
 export const die = (message) => {
   console.error(`error: ${message}`);
   process.exit(1);

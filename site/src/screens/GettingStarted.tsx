@@ -93,7 +93,7 @@ export function GettingStarted() {
               {plugin && (
                 <LabelledCommand
                   label={text.stable.remove}
-                  command={`claude plugin uninstall ${plugin.name}@${latest.marketplace}`}
+                  command={`claude plugin uninstall ${plugin.name}@${latest.marketplace} --prune`}
                 />
               )}
               <LabelledCommand label={text.stable.add} command={stable.addCommand} />

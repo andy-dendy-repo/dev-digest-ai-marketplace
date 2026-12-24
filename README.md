@@ -30,7 +30,7 @@ Use one channel per project: they carry the same plugins under two marketplace n
 Refreshing the catalog and updating a plugin are two steps:
 ```
 claude plugin marketplace update dev-digest-ai-marketplace
-claude plugin update sdd-engineering@dev-digest-ai-marketplace --scope project
+claude plugin update sdd-engineering@dev-digest-ai-marketplace
 ```
 To have Claude Code do both at startup, turn on auto-update for the marketplace in `/plugin` →
 *Marketplaces*, or set it for the whole project in `.claude/settings.json`:

@@ -9,7 +9,7 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { validate } from "./validate.mjs";
-import { ROOT, SEMVER, die, git, manifestOf, marketplace, releaseOrder } from "./lib/repo.mjs";
+import { ROOT, SEMVER, die, git, manifestOf, marketplace, releaseOrder, remoteTag } from "./lib/repo.mjs";
 
 const [step, ...args] = process.argv.slice(2);
 const newer = (a, b) => a.split(".").map(Number).reduce((r, n, i) => r || n - Number(b.split(".")[i]), 0) > 0;
@@ -38,8 +38,15 @@ if (step === "prepare") {
   const tags = new Set(git("tag", "--list").split("\n"));
   for (const name of releaseOrder(marketplace().plugins.map((p) => manifestOf(p.name)))) {
     const tag = `${name}--v${manifestOf(name).version}`;
+    const published = remoteTag(tag);
     if (tags.has(tag)) {
-      console.log(`${tag}: already released`);
+      if (published) console.log(`${tag}: already released`);
+      else if (!push) console.log(`${tag}: only local; add --push to publish`);
+      else {
+        // An earlier push failed or was skipped.
+        git("push", "--quiet", "origin", `refs/tags/${tag}`);
+        console.log(`${tag}: pushed the existing local tag`);
+      }
       continue;
     }
     execFileSync("claude", ["plugin", "tag", join("plugins", name), "-m", `${name} %s`, ...(push ? ["--push"] : [])], { cwd: ROOT, stdio: "inherit" });

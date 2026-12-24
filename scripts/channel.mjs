@@ -13,7 +13,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { REPO, ROOT, SEMVER, STABLE_NAME, die, git, marketplace, pin, pinnedVersion } from "./lib/repo.mjs";
+import { REPO, ROOT, SEMVER, STABLE_NAME, die, git, marketplace, pin, pinnedVersion, remoteTag } from "./lib/repo.mjs";
 
 const [action, ...rest] = process.argv.slice(2);
 const push = rest.includes("--push");
@@ -29,7 +29,8 @@ const input = (text, ...a) => execFileSync("git", a, { cwd: ROOT, input: text, e
 const compare = (a, b) => a.split(".").map(Number).reduce((r, n, i) => r || n - Number(b.split(".")[i]), 0);
 
 tryGit("fetch", "--quiet", "--tags", "origin");
-const parent = tryGit("rev-parse", "--verify", "--quiet", "refs/remotes/origin/stable") ?? tryGit("rev-parse", "--verify", "--quiet", "refs/heads/stable");
+// A local draft of the branch counts only until it is published: --push always builds on origin/stable.
+const parent = tryGit("rev-parse", "--verify", "--quiet", "refs/remotes/origin/stable") ?? (push ? null : tryGit("rev-parse", "--verify", "--quiet", "refs/heads/stable"));
 const current = parent ? JSON.parse(git("show", `${parent}:.claude-plugin/marketplace.json`)) : null;
 const show = (catalog) => catalog.plugins.forEach((p) => console.log(`${p.name.padEnd(24)} ${pinnedVersion(p).padEnd(8)} ${p.source.sha.slice(0, 12)}`));
 
@@ -43,6 +44,7 @@ if (action === "show") {
   for (const [name, version] of targets) {
     const entry = latest.plugins.find((p) => p.name === name) ?? die(`unknown plugin ${name}`);
     const sha = tryGit("rev-list", "-n", "1", `refs/tags/${name}--v${version}`) ?? die(`no tag ${name}--v${version}: release it first`);
+    if (remoteTag(`${name}--v${version}`) !== sha) die(`tag ${name}--v${version} is not on origin, or differs there: run release.mjs tag --push`);
     const tagged = JSON.parse(git("show", `${sha}:plugins/${name}/.claude-plugin/plugin.json`)).version;
     if (tagged !== version) die(`tag ${name}--v${version} holds version ${tagged}`);
     const from = plugins.has(name) ? pinnedVersion(plugins.get(name)) : null;
