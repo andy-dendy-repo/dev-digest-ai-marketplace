@@ -48,8 +48,8 @@
         "source": "git-subdir",
         "url": "https://github.com/andy-dendy-repo/dev-digest-ai-marketplace.git",
         "path": "plugins/sdd-engineering",
-        "ref": "sdd-engineering--v1.1.0",
-        "sha": "b3257675b3a362ac35f8ae4443862207aaf0f8cd"
+        "ref": "sdd-engineering--v1.0.0",
+        "sha": "eec0ffe6fb8927166312306763cde7cdc6e02f56"
       },
       "description": "Spec-driven development: spec, plan, implement, verify, retro. Depends on the other three plugins.",
       "category": "workflow"
