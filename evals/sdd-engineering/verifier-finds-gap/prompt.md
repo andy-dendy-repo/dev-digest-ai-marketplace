@@ -1,0 +1,1 @@
+Verify the plan `specs/greeting.plan.md` with the `sdd-engineering:plan-verifier` agent (its spec is `specs/greeting.md`, range: the working tree at HEAD). Return the agent's report verbatim, including its Requirements table.

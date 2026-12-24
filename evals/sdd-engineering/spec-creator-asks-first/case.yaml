@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: spec-creator-asks-first
+description: On a vague request spec-creator returns blocking questions and writes no file.
+tags: [smoke]
+plugins: ["../../../plugins/sdd-engineering", "../../../plugins/engineering-practices", "../../../plugins/research-tools", "../../../plugins/architecture-review"]
+execution:
+  model: haiku
+  max_turns: 20
+  timeout_seconds: 420
+  allowed_tools: [Read, Grep, Glob, Agent, Write, Edit, "Bash(git *)", "Bash(ls *)"]

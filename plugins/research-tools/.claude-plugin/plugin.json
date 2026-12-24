@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "research-tools",
+  "version": "1.0.0",
+  "displayName": "Research Tools",
+  "description": "Read-only researcher agent: answers one concrete question about a repository or external sources, with evidence and a not-found list.",
+  "author": {
+    "name": "andy-dendy-repo"
+  },
+  "homepage": "https://github.com/andy-dendy-repo/dev-digest-ai-marketplace/tree/main/plugins/research-tools",
+  "repository": "https://github.com/andy-dendy-repo/dev-digest-ai-marketplace",
+  "license": "MIT",
+  "keywords": [
+    "research",
+    "documentation",
+    "codebase",
+    "read-only",
+    "agent"
+  ]
+}
